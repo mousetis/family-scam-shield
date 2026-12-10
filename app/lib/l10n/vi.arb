@@ -1,0 +1,72 @@
+{
+  "@@locale": "vi",
+
+  "appTitle": "Scam Shield",
+
+  "privacyNoticeTitle": "Trước khi bắt đầu",
+  "@privacyNoticeTitle": { "description": "M0: tiêu đề thông báo riêng tư lần đầu (FR-025)." },
+  "privacyNoticeBody": "Tin nhắn bạn gửi sẽ được chuyển đến máy chủ để phân tích. Scam Shield không lưu tin nhắn của bạn; công ty cung cấp AI có thể giữ tạm tối đa {days} ngày để chống lạm dụng và không dùng để huấn luyện AI. Ảnh chụp màn hình không bao giờ rời khỏi điện thoại của bạn.",
+  "@privacyNoticeBody": {
+    "description": "M0: nội dung thông báo riêng tư; {days} lấy từ --dart-define=AI_RETENTION_DAYS.",
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "privacyNoticeBodyZdr": "Tin nhắn bạn gửi sẽ được chuyển đến máy chủ để phân tích. Scam Shield không lưu tin nhắn của bạn; công ty cung cấp AI cũng không lưu lại. Ảnh chụp màn hình không bao giờ rời khỏi điện thoại của bạn.",
+  "@privacyNoticeBodyZdr": { "description": "M0: biến thể khi nhà cung cấp AI có chế độ không lưu dữ liệu (ZDR)." },
+  "privacyNoticeAccept": "Tôi hiểu",
+  "privacyPolicyLink": "Xem chính sách riêng tư",
+
+  "checkTitle": "Kiểm tra tin nhắn lạ",
+  "@checkTitle": { "description": "M1: tiêu đề màn hình chính." },
+  "checkInputHint": "Dán tin nhắn cần kiểm tra vào đây",
+  "checkInputLabel": "Ô dán tin nhắn",
+  "@checkInputLabel": { "description": "M1: nhãn cho trình đọc màn hình." },
+  "checkButton": "Kiểm tra",
+  "pickScreenshotButton": "Chọn ảnh chụp màn hình",
+  "quotaRemaining": "Hôm nay còn {count} lượt kiểm tra đầy đủ",
+  "@quotaRemaining": {
+    "description": "M1: số lượt kiểm tra đầy đủ còn lại hôm nay.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "quotaExhausted": "Hết lượt kiểm tra đầy đủ hôm nay. Bạn vẫn kiểm tra cơ bản được. Lượt mới có lúc 0 giờ.",
+  "checkEmptyError": "Bạn hãy dán tin nhắn cần kiểm tra vào ô trên",
+  "checkTooLongError": "Tin quá dài. Bạn hãy chỉ dán phần tin nhắn đáng ngờ (tối đa 5.000 chữ).",
+
+  "ocrPreviewTitle": "Chữ đọc được từ ảnh",
+  "@ocrPreviewTitle": { "description": "M2: xem chữ đọc từ ảnh (FR-002a)." },
+  "ocrPreviewHint": "Đây là chữ máy đọc được từ ảnh. Bạn không cần sửa.",
+  "ocrThumbnailLabel": "Ảnh đã chọn",
+  "ocrPickAnother": "Chọn ảnh khác",
+  "ocrUnreadable": "Không đọc được chữ trong ảnh, bạn hãy chụp lại rõ hơn hoặc dán tin nhắn",
+  "imagePermissionExplain": "Ứng dụng cần mở thư viện ảnh để bạn chọn ảnh chụp màn hình tin nhắn.",
+  "imagePermissionDenied": "Chưa mở được thư viện ảnh. Bạn có thể dán tin nhắn vào ô kiểm tra.",
+
+  "checkingMessage": "Đang kiểm tra, bạn chờ một chút…",
+  "@checkingMessage": { "description": "M3: đang kiểm tra." },
+  "cancelButton": "Huỷ",
+
+  "levelDanger": "NGUY HIỂM",
+  "@levelDanger": { "description": "M4: mức danger." },
+  "levelSuspicious": "ĐÁNG NGỜ",
+  "@levelSuspicious": { "description": "M4: mức suspicious." },
+  "levelNoSign": "CHƯA THẤY DẤU HIỆU",
+  "@levelNoSign": { "description": "M4: mức no_sign; không bao giờ mang nghĩa an toàn." },
+  "basicModeLabel": "Kết quả kiểm tra cơ bản",
+  "reasonsHeading": "Vì sao?",
+  "actionsHeading": "Bạn nên làm gì?",
+  "cautionText": "Hãy vẫn cẩn thận: không chuyển tiền, không đưa mã OTP hay mật khẩu cho ai, và hỏi người thân hoặc gọi tổng đài chính thức khi chưa chắc chắn.",
+  "@cautionText": { "description": "Lời nhắc cảnh giác cố định (FR-013), khớp CAUTION_TEXT của backend." },
+  "readAloudButton": "Đọc to",
+  "stopReadingButton": "Dừng đọc",
+  "ttsMissingVoice": "Máy chưa có giọng đọc tiếng Việt. Bạn hãy vào Cài đặt, mục Ngôn ngữ, phần Chuyển văn bản thành giọng nói để cài thêm.",
+  "checkAnotherButton": "Kiểm tra tin khác",
+
+  "unavailableTitle": "CHƯA THỂ KIỂM TRA LÚC NÀY",
+  "@unavailableTitle": { "description": "M5 (FR-015): không hiện bất kỳ mức nào." },
+  "unavailableGeneric": "Chưa thể kiểm tra lúc này. Bạn hãy thử lại sau ít phút.",
+  "offlineMessage": "Điện thoại đang không có mạng. Bạn hãy kết nối mạng rồi thử lại.",
+  "basicInconclusive": "Kiểm tra cơ bản chưa thấy dấu hiệu rõ ràng, nhưng chưa thể kết luận. Lượt kiểm tra đầy đủ mới có lúc 0 giờ.",
+  "retryButton": "Thử lại",
+
+  "shareUnsupported": "Ứng dụng chỉ kiểm tra được một đoạn chữ hoặc một ảnh.",
+  "@shareUnsupported": { "description": "M6: loại nội dung chia sẻ không hỗ trợ." }
+}

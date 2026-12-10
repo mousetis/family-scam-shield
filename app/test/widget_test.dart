@@ -1,30 +1,90 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:scam_shield/core/providers.dart';
+import 'package:scam_shield/core/router.dart';
 import 'package:scam_shield/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<void> pumpApp(
+  WidgetTester tester,
+  Map<String, Object> prefsValues,
+) async {
+  SharedPreferences.setMockInitialValues(prefsValues);
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: <Override>[sharedPreferencesProvider.overrideWithValue(prefs)],
+      child: const ScamShieldApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('first launch opens the privacy notice in Vietnamese', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(tester, <String, Object>{});
+    expect(find.text('Trước khi bắt đầu'), findsOneWidget);
+    expect(find.text('Tôi hiểu'), findsOneWidget);
+    // Chỉ một màn hình trong ngăn xếp: không có nút quay lại.
+    expect(find.byType(BackButton), findsNothing);
   });
+
+  testWidgets('later launches open the check screen', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(tester, <String, Object>{privacyNoticeSeenKey: true});
+    expect(find.text('Kiểm tra tin nhắn lạ'), findsOneWidget);
+    expect(find.byType(BackButton), findsNothing);
+  });
+
+  testWidgets('navigates onboarding → check → result → check', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(tester, <String, Object>{});
+    await tester.tap(find.text('Tôi hiểu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kiểm tra tin nhắn lạ'), findsOneWidget);
+
+    await tester.tap(find.text('Kiểm tra'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kiểm tra tin khác'), findsOneWidget);
+
+    await tester.tap(find.text('Kiểm tra tin khác'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kiểm tra tin nhắn lạ'), findsOneWidget);
+  });
+
+  testWidgets('uses the Vietnamese locale and the senior-friendly theme', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(tester, <String, Object>{privacyNoticeSeenKey: true});
+    final BuildContext context = tester.element(
+      find.text('Kiểm tra tin nhắn lạ'),
+    );
+    expect(Localizations.localeOf(context), const Locale('vi'));
+    expect(Theme.of(context).textTheme.bodyLarge?.fontSize, 20);
+  });
+
+  test(
+    'apiClientProvider builds a client from the overridden preferences',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final ProviderContainer container = ProviderContainer(
+        overrides: <Override>[
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+      );
+      addTearDown(container.dispose);
+      expect(container.read(apiClientProvider), isNotNull);
+      final String id = await container
+          .read(installIdServiceProvider)
+          .getOrCreate();
+      expect(id, hasLength(36));
+    },
+  );
 }
