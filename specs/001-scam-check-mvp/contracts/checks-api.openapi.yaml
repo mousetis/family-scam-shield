@@ -1,0 +1,138 @@
+openapi: 3.1.0
+info:
+  title: Scam Shield API (Đợt 1)
+  version: 1.0.0
+  description: |
+    API kiểm tra nội dung nghi lừa đảo. Không đăng nhập. Không lưu nội dung gửi lên.
+    Mọi chuỗi trả về đã qua bộ lọc an toàn (FR-014). Ảnh không bao giờ được gửi lên;
+    với ảnh, app gửi phần chữ đọc được trên máy (inputType = image_ocr).
+servers:
+  - url: https://api.example.invalid
+    description: Giá trị thật đặt qua cấu hình app, không ghi cứng.
+paths:
+  /v1/checks:
+    post:
+      summary: Kiểm tra một đoạn chữ
+      operationId: createCheck
+      parameters:
+        - $ref: '#/components/parameters/InstallId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckRequest'
+      responses:
+        '200':
+          description: |
+            Luôn là 200 với kết quả nghiệp vụ trong `status` (ok | unavailable | rejected),
+            để app xử lý một kiểu phản hồi duy nhất.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckResult'
+        '400':
+          description: JSON sai định dạng, thiếu trường bắt buộc, inputType không hợp lệ, hoặc thiếu/sai X-Install-Id.
+        '413':
+          description: Thân yêu cầu lớn hơn 64 KB.
+        '429':
+          description: Quá nhiều yêu cầu trong thời gian ngắn (chống spam theo IP, không phải hạn mức ngày).
+  /v1/quota:
+    get:
+      summary: Xem số lượt đầy đủ còn lại hôm nay
+      operationId: getQuota
+      parameters:
+        - $ref: '#/components/parameters/InstallId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuotaInfo'
+  /healthz:
+    get:
+      summary: Kiểm tra sống (không gọi AI, không gọi Redis)
+      responses:
+        '200':
+          description: OK
+components:
+  parameters:
+    InstallId:
+      name: X-Install-Id
+      in: header
+      required: true
+      description: UUID v4 ẩn danh do app sinh lần đầu mở; mất khi cài lại.
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    CheckRequest:
+      type: object
+      additionalProperties: false
+      required: [text, inputType]
+      properties:
+        text:
+          type: string
+          description: |
+            Không giới hạn độ dài ở tầng schema. Server kiểm tra theo data-model.md
+            CheckRequest.text và trả 200 với status=rejected khi rỗng hoặc quá 5.000 ký tự.
+        inputType:
+          type: string
+          enum: [text, image_ocr]
+    RiskLevel:
+      type: string
+      enum: [danger, suspicious, no_sign]
+      description: 'danger = "Nguy hiểm", suspicious = "Đáng ngờ", no_sign = "Chưa thấy dấu hiệu".'
+    QuotaInfo:
+      type: object
+      required: [fullRemaining, fullLimit, resetsAt]
+      properties:
+        fullRemaining: { type: integer, minimum: 0 }
+        fullLimit: { type: integer, minimum: 0 }
+        resetsAt: { type: string, format: date-time }
+    CheckResult:
+      type: object
+      required: [status, quota]
+      properties:
+        status:
+          type: string
+          enum: [ok, unavailable, rejected]
+        level:
+          $ref: '#/components/schemas/RiskLevel'
+        mode:
+          type: string
+          enum: [full, basic]
+          description: basic = "Kết quả kiểm tra cơ bản" (không dùng AI).
+        reasons:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items: { type: string, maxLength: 160 }
+        actions:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items: { type: string, maxLength: 160 }
+        caution:
+          type: string
+          description: Bắt buộc khi level = no_sign hoặc status = unavailable.
+        message:
+          type: string
+          description: Có khi status = rejected hoặc unavailable.
+        quota:
+          $ref: '#/components/schemas/QuotaInfo'
+      allOf:
+        - if:
+            properties: { status: { const: ok } }
+          then:
+            required: [level, mode, reasons, actions]
+        - if:
+            properties: { level: { const: no_sign } }
+            required: [level]
+          then:
+            required: [caution]
+        - if:
+            properties: { status: { const: unavailable } }
+          then:
+            required: [caution, message]
