@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Sinh bởi `flutter gen-l10n` từ lib/l10n/vi.arb; không commit.
+/lib/l10n/generated/

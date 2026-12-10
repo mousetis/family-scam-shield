@@ -1,0 +1,8 @@
+# Cấu hình `flutter gen-l10n` (T024). Toàn bộ câu chữ giao diện nằm trong lib/l10n/vi.arb và được
+# test/l10n_safety_test.dart quét cụm cấm (Hiến pháp Nguyên tắc I).
+arb-dir: lib/l10n
+template-arb-file: vi.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
