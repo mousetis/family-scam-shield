@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+test/
+scripts/
+.git/
+Dockerfile*
+.dockerignore
+docker-compose*.yml
+*.log*
+# Không bao giờ đưa bí mật vào ảnh.
+.env
+.env.*
+README.md

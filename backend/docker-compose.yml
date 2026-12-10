@@ -1,0 +1,9 @@
+# Chỉ dùng cho phát triển cục bộ: Redis thay cho Upstash (quickstart.md mục 1).
+# Chạy: docker compose up -d redis
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    # Không bật lưu xuống đĩa: dữ liệu chỉ là bộ đếm tạm có hạn dùng.
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
