@@ -1,0 +1,42 @@
+# --- Bí mật: KHÔNG BAO GIỜ commit (Hiến pháp Nguyên tắc II) ---
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+key.properties
+google-services.json
+GoogleService-Info.plist
+*.pem
+*.p12
+*.p8
+service-account*.json
+
+# --- Kết quả tạm của bộ đánh giá ---
+eval/results/*.tmp
+
+# --- Node.js / backend ---
+node_modules/
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+
+# --- Flutter / Dart (bổ sung cho app/.gitignore) ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# --- Hệ điều hành / trình soạn thảo ---
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# --- Claude Code: cấu hình cục bộ của từng người ---
+.claude/settings.local.json
