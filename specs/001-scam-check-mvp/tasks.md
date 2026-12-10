@@ -28,15 +28,15 @@ viết trước và phải FAIL trước khi cài đặt.
 
 **Purpose**: Khởi tạo hai dự án, công cụ chất lượng và quét bí mật
 
-- [ ] T001 Tạo cây thư mục gốc theo plan.md (`app/`, `backend/`, `eval/dataset/v1/{images,ocr}/`, `eval/results/`, `docs/`, `.github/workflows/`) và `.gitignore` gốc chặn `.env`, `*.keystore`, `key.properties`, `google-services.json`, `GoogleService-Info.plist`, `eval/results/*.tmp` trong `.gitignore`
-- [ ] T002 Khởi tạo dự án NestJS 11 + TypeScript strict trên Node 22 trong `backend/` (package.json có các script `start:dev`, `build`, `lint`, `typecheck`, `test`, `test:e2e`, `eval`) tại `backend/package.json`
-- [ ] T003 [P] Khởi tạo dự án Flutter `app/` (org `vn.scamshield`, Android minSdk 26, iOS 15, chỉ hướng dọc) và thêm phụ thuộc theo research R7 vào `app/pubspec.yaml`
-- [ ] T004 [P] Cấu hình ESLint + Prettier cho backend trong `backend/eslint.config.mjs` và `backend/.prettierrc`
-- [ ] T005 [P] Cấu hình `flutter_lints` mức chặt trong `app/analysis_options.yaml`
-- [ ] T006 [P] Tạo `backend/.env.example` (không có giá trị thật) với các biến: `PORT`, `AI_PROVIDER`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL=claude-haiku-5-5`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AI_PRICE_INPUT_PER_MTOK`, `AI_PRICE_CACHED_INPUT_PER_MTOK`, `AI_PRICE_OUTPUT_PER_MTOK`, `REDIS_URL`, `QUOTA_DAILY_FULL=10`, `BUDGET_DAILY_MICRO_USD=210000`, `AI_TIMEOUT_MS=8000`, `FAKE_MODE`
-- [ ] T007 [P] Tạo `backend/Dockerfile` nhiều tầng (build → runtime node:22-slim, user không phải root, chỉ copy `dist/` và production deps) và `backend/docker-compose.yml` có service `redis:7-alpine` cho phát triển cục bộ
-- [ ] T008 [P] Tạo workflow quét bí mật bằng gitleaks chạy trên mọi push/PR trong `.github/workflows/secret-scan.yml`
-- [ ] T009 [P] Tạo `README.md` gốc (tiếng Việt): mô tả sản phẩm, cấu trúc repo, liên kết tới `specs/001-scam-check-mvp/quickstart.md`
+- [X] T001 Tạo cây thư mục gốc theo plan.md (`app/`, `backend/`, `eval/dataset/v1/{images,ocr}/`, `eval/results/`, `docs/`, `.github/workflows/`) và `.gitignore` gốc chặn `.env`, `*.keystore`, `key.properties`, `google-services.json`, `GoogleService-Info.plist`, `eval/results/*.tmp` trong `.gitignore`
+- [X] T002 Khởi tạo dự án NestJS 11 + TypeScript strict trên Node 22 trong `backend/` (package.json có các script `start:dev`, `build`, `lint`, `typecheck`, `test`, `test:e2e`, `eval`) tại `backend/package.json`
+- [X] T003 [P] Khởi tạo dự án Flutter `app/` (org `vn.scamshield`, Android minSdk 26, iOS 15, chỉ hướng dọc) và thêm phụ thuộc theo research R7 vào `app/pubspec.yaml`
+- [X] T004 [P] Cấu hình ESLint + Prettier cho backend trong `backend/eslint.config.mjs` và `backend/.prettierrc`
+- [X] T005 [P] Cấu hình `flutter_lints` mức chặt trong `app/analysis_options.yaml`
+- [X] T006 [P] Tạo `backend/.env.example` (không có giá trị thật) với các biến: `PORT`, `AI_PROVIDER`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL=claude-haiku-5-5`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AI_PRICE_INPUT_PER_MTOK`, `AI_PRICE_CACHED_INPUT_PER_MTOK`, `AI_PRICE_OUTPUT_PER_MTOK`, `REDIS_URL`, `QUOTA_DAILY_FULL=10`, `BUDGET_DAILY_MICRO_USD=210000`, `AI_TIMEOUT_MS=8000`, `FAKE_MODE`
+- [X] T007 [P] Tạo `backend/Dockerfile` nhiều tầng (build → runtime node:22-slim, user không phải root, chỉ copy `dist/` và production deps) và `backend/docker-compose.yml` có service `redis:7-alpine` cho phát triển cục bộ
+- [X] T008 [P] Tạo workflow quét bí mật bằng gitleaks chạy trên mọi push/PR trong `.github/workflows/secret-scan.yml`
+- [X] T009 [P] Tạo `README.md` gốc (tiếng Việt): mô tả sản phẩm, cấu trúc repo, liên kết tới `specs/001-scam-check-mvp/quickstart.md`
 
 ---
 
