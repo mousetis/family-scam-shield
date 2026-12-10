@@ -74,8 +74,9 @@ void main() {
     final List<String> offenders = <String>[];
     arb.forEach((String key, dynamic value) {
       if (key.startsWith('@')) return;
-      if (value is String && containsForbidden(value))
+      if (value is String && containsForbidden(value)) {
         offenders.add('$key: $value');
+      }
     });
     expect(offenders, isEmpty, reason: 'Hiến pháp Nguyên tắc I');
     expect(arb.keys.where((String k) => !k.startsWith('@')), isNotEmpty);
