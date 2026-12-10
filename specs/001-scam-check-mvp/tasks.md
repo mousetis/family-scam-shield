@@ -48,30 +48,30 @@ viết trước và phải FAIL trước khi cài đặt.
 
 ### Backend
 
-- [ ] T010 Cài module cấu hình kiểm tra biến môi trường bằng zod, dừng khởi động khi thiếu khoá của `AI_PROVIDER` đang chọn (contracts/ai-provider.md mục 8) trong `backend/src/config/config.schema.ts` và `backend/src/config/config.module.ts`
-- [ ] T011 [P] Định nghĩa các kiểu liệt kê và kiểu dùng chung theo data-model.md (`RiskLevel`, `CheckStatus`, `CheckMode`, `InputType`, `ScamCategory`, `CheckResult`, `QuotaInfo`, `AnalyzerVerdict`, `RuleFinding`) trong `backend/src/common/types.ts`; thứ tự nghiêm trọng `danger > suspicious > no_sign` và hàm `maxSeverity()` theo data-model.md mục "Quy tắc kết hợp" trong `backend/src/common/severity.ts`
-- [ ] T012 [P] Viết test FAIL trước cho bộ lọc an toàn: cụm cấm và biến thể (viết hoa, không dấu, khoảng trắng thừa), câu trong danh sách cho phép không bị chặn, chuỗi trúng bị thay bằng câu thay thế (FR-014; data-model.md `CheckResult.reasons`, `CheckResult.actions`, `CheckResult.message`) trong `backend/test/unit/safety-guard.spec.ts`
-- [ ] T013 Cài `SafetyGuard` (chuẩn hoá bỏ dấu, danh sách cụm cấm, danh sách cho phép, câu thay thế) cho đến khi T012 xanh trong `backend/src/safety/safety-guard.ts`
-- [ ] T014 [P] Tạo hằng số câu chữ cố định tiếng Việt cho server: `CAUTION_TEXT` (data-model.md `CheckResult.caution`), thông báo `rejected`/`unavailable`, `BASIC_INCONCLUSIVE` ("Kiểm tra cơ bản chưa thấy dấu hiệu rõ ràng, nhưng chưa thể kết luận"), câu thay thế của SafetyGuard trong `backend/src/common/messages.vi.ts`
-- [ ] T015 [P] Viết test FAIL trước cho interceptor ghi log: mọi bản ghi chỉ chứa các khoá trong danh sách cho phép (research R9) và không chứa chuỗi đánh dấu gửi trong body (SC-006) trong `backend/test/unit/logging.interceptor.spec.ts`
-- [ ] T016 Cài logger JSON ra stdout + `LoggingInterceptor` chỉ ghi trường cho phép, tắt log body mặc định của Nest, làm sạch lỗi SDK trong `backend/src/logging/logging.interceptor.ts` và `backend/src/logging/json-logger.ts`
-- [ ] T017 [P] Định nghĩa interface `ScamAnalyzer`, `AnalysisInput`, `AnalyzerOutcome` đúng contracts/ai-provider.md trong `backend/src/analysis/scam-analyzer.ts`
-- [ ] T018 [P] Cài `FakeAnalyzer` điều khiển bằng `FAKE_MODE` (`danger|suspicious|no_sign|timeout|invalid|rate_limited|refused`) để test và chạy cục bộ không tốn tiền trong `backend/src/analysis/fake.analyzer.ts`
-- [ ] T019 [P] Cài `AnalyzerFactory` chọn adapter theo `AI_PROVIDER` trong `backend/src/analysis/analyzer.factory.ts`
-- [ ] T020 [P] Tạo `RedisModule` (kết nối qua `REDIS_URL`, hỗ trợ Upstash qua TLS) và bộ giả lập Redis trong bộ nhớ cho test trong `backend/src/redis/redis.module.ts` và `backend/test/support/fake-redis.ts`
-- [ ] T021 [P] Cài endpoint `GET /healthz` không gọi AI/Redis (contracts/checks-api.openapi.yaml) trong `backend/src/health/health.controller.ts`
-- [ ] T022 Tạo workflow CI backend: `npm ci`, lint, typecheck, test, test:e2e, build Docker (không push) trong `.github/workflows/backend-ci.yml`
+- [X] T010 Cài module cấu hình kiểm tra biến môi trường bằng zod, dừng khởi động khi thiếu khoá của `AI_PROVIDER` đang chọn (contracts/ai-provider.md mục 8) trong `backend/src/config/config.schema.ts` và `backend/src/config/config.module.ts`
+- [X] T011 [P] Định nghĩa các kiểu liệt kê và kiểu dùng chung theo data-model.md (`RiskLevel`, `CheckStatus`, `CheckMode`, `InputType`, `ScamCategory`, `CheckResult`, `QuotaInfo`, `AnalyzerVerdict`, `RuleFinding`) trong `backend/src/common/types.ts`; thứ tự nghiêm trọng `danger > suspicious > no_sign` và hàm `maxSeverity()` theo data-model.md mục "Quy tắc kết hợp" trong `backend/src/common/severity.ts`
+- [X] T012 [P] Viết test FAIL trước cho bộ lọc an toàn: cụm cấm và biến thể (viết hoa, không dấu, khoảng trắng thừa), câu trong danh sách cho phép không bị chặn, chuỗi trúng bị thay bằng câu thay thế (FR-014; data-model.md `CheckResult.reasons`, `CheckResult.actions`, `CheckResult.message`) trong `backend/test/unit/safety-guard.spec.ts`
+- [X] T013 Cài `SafetyGuard` (chuẩn hoá bỏ dấu, danh sách cụm cấm, danh sách cho phép, câu thay thế) cho đến khi T012 xanh trong `backend/src/safety/safety-guard.ts`
+- [X] T014 [P] Tạo hằng số câu chữ cố định tiếng Việt cho server: `CAUTION_TEXT` (data-model.md `CheckResult.caution`), thông báo `rejected`/`unavailable`, `BASIC_INCONCLUSIVE` ("Kiểm tra cơ bản chưa thấy dấu hiệu rõ ràng, nhưng chưa thể kết luận"), câu thay thế của SafetyGuard trong `backend/src/common/messages.vi.ts`
+- [X] T015 [P] Viết test FAIL trước cho interceptor ghi log: mọi bản ghi chỉ chứa các khoá trong danh sách cho phép (research R9) và không chứa chuỗi đánh dấu gửi trong body (SC-006) trong `backend/test/unit/logging.interceptor.spec.ts`
+- [X] T016 Cài logger JSON ra stdout + `LoggingInterceptor` chỉ ghi trường cho phép, tắt log body mặc định của Nest, làm sạch lỗi SDK trong `backend/src/logging/logging.interceptor.ts` và `backend/src/logging/json-logger.ts`
+- [X] T017 [P] Định nghĩa interface `ScamAnalyzer`, `AnalysisInput`, `AnalyzerOutcome` đúng contracts/ai-provider.md trong `backend/src/analysis/scam-analyzer.ts`
+- [X] T018 [P] Cài `FakeAnalyzer` điều khiển bằng `FAKE_MODE` (`danger|suspicious|no_sign|timeout|invalid|rate_limited|refused`) để test và chạy cục bộ không tốn tiền trong `backend/src/analysis/fake.analyzer.ts`
+- [X] T019 [P] Cài `AnalyzerFactory` chọn adapter theo `AI_PROVIDER` trong `backend/src/analysis/analyzer.factory.ts`
+- [X] T020 [P] Tạo `RedisModule` (kết nối qua `REDIS_URL`, hỗ trợ Upstash qua TLS) và bộ giả lập Redis trong bộ nhớ cho test trong `backend/src/redis/redis.module.ts` và `backend/test/support/fake-redis.ts`
+- [X] T021 [P] Cài endpoint `GET /healthz` không gọi AI/Redis (contracts/checks-api.openapi.yaml) trong `backend/src/health/health.controller.ts`
+- [X] T022 Tạo workflow CI backend: `npm ci`, lint, typecheck, test, test:e2e, build Docker (không push) trong `.github/workflows/backend-ci.yml`
 
 ### App
 
-- [ ] T023 [P] Tạo theme cho người lớn tuổi: chữ nội dung 20sp, tiêu đề/mức kết quả ≥ 28sp, nút tối thiểu 56×56dp, màu ba mức theo contracts/app-screens.md M4, tương phản ≥ 4.5:1 trong `app/lib/core/theme/app_theme.dart`
-- [ ] T024 [P] Tạo file câu chữ tiếng Việt cho toàn bộ màn hình theo contracts/app-screens.md và bật `flutter gen-l10n` trong `app/lib/l10n/vi.arb` và `app/l10n.yaml`
-- [ ] T025 [P] Viết test quét `vi.arb`: không chuỗi nào chứa cụm cấm của Nguyên tắc I (so khớp không dấu) trong `app/test/l10n_safety_test.dart`
-- [ ] T026 [P] Cài `InstallIdService` sinh UUID v4 lần đầu và lưu bằng `shared_preferences` (data-model.md `CheckRequest.installId`) trong `app/lib/core/install_id.dart`
-- [ ] T027 [P] Tạo model Dart ánh xạ JSON theo contracts/checks-api.openapi.yaml và data-model.md (`CheckResult.status`, `CheckResult.level`, `CheckResult.mode`, `CheckResult.reasons`, `CheckResult.actions`, `CheckResult.caution`, `CheckResult.message`, `CheckResult.quota`, `QuotaInfo.fullRemaining`, `QuotaInfo.fullLimit`, `QuotaInfo.resetsAt`); giá trị lạ của `level` coi như lỗi, không bao giờ coi là `no_sign` trong `app/lib/core/api/models.dart`
-- [ ] T028 Cài `ApiClient` bằng dio: base URL từ `--dart-define=API_BASE_URL`, header `X-Install-Id`, timeout 20 giây, không tự thử lại, không cache phản hồi; mọi lỗi mạng trả về trạng thái "unavailable" phía app trong `app/lib/core/api/api_client.dart`
-- [ ] T029 Dựng `main.dart` với Riverpod, theme, l10n tiếng Việt, router tối giản (onboarding → check → result) trong `app/lib/main.dart` và `app/lib/core/router.dart`
-- [ ] T030 Tạo workflow CI app: `flutter analyze`, `flutter test`, `flutter build apk --debug`, và `flutter build ios --no-codesign` trên macOS runner (bảo đảm iOS vẫn biên dịch được) trong `.github/workflows/app-ci.yml`
+- [X] T023 [P] Tạo theme cho người lớn tuổi: chữ nội dung 20sp, tiêu đề/mức kết quả ≥ 28sp, nút tối thiểu 56×56dp, màu ba mức theo contracts/app-screens.md M4, tương phản ≥ 4.5:1 trong `app/lib/core/theme/app_theme.dart`
+- [X] T024 [P] Tạo file câu chữ tiếng Việt cho toàn bộ màn hình theo contracts/app-screens.md và bật `flutter gen-l10n` trong `app/lib/l10n/vi.arb` và `app/l10n.yaml`
+- [X] T025 [P] Viết test quét `vi.arb`: không chuỗi nào chứa cụm cấm của Nguyên tắc I (so khớp không dấu) trong `app/test/l10n_safety_test.dart`
+- [X] T026 [P] Cài `InstallIdService` sinh UUID v4 lần đầu và lưu bằng `shared_preferences` (data-model.md `CheckRequest.installId`) trong `app/lib/core/install_id.dart`
+- [X] T027 [P] Tạo model Dart ánh xạ JSON theo contracts/checks-api.openapi.yaml và data-model.md (`CheckResult.status`, `CheckResult.level`, `CheckResult.mode`, `CheckResult.reasons`, `CheckResult.actions`, `CheckResult.caution`, `CheckResult.message`, `CheckResult.quota`, `QuotaInfo.fullRemaining`, `QuotaInfo.fullLimit`, `QuotaInfo.resetsAt`); giá trị lạ của `level` coi như lỗi, không bao giờ coi là `no_sign` trong `app/lib/core/api/models.dart`
+- [X] T028 Cài `ApiClient` bằng dio: base URL từ `--dart-define=API_BASE_URL`, header `X-Install-Id`, timeout 20 giây, không tự thử lại, không cache phản hồi; mọi lỗi mạng trả về trạng thái "unavailable" phía app trong `app/lib/core/api/api_client.dart`
+- [X] T029 Dựng `main.dart` với Riverpod, theme, l10n tiếng Việt, router tối giản (onboarding → check → result) trong `app/lib/main.dart` và `app/lib/core/router.dart`
+- [X] T030 Tạo workflow CI app: `flutter analyze`, `flutter test`, `flutter build apk --debug`, và `flutter build ios --no-codesign` trên macOS runner (bảo đảm iOS vẫn biên dịch được) trong `.github/workflows/app-ci.yml`
 
 **Checkpoint**: Nền tảng xong. Có thể làm các user story.
 
