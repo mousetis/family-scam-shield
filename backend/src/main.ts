@@ -2,6 +2,7 @@ import './load-env';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ConfigValidationError } from './config/config.schema';
+import { configureApp } from './configure-app';
 import { JsonLogger, sanitizeError } from './logging/json-logger';
 
 const logger = new JsonLogger();
@@ -9,6 +10,7 @@ const logger = new JsonLogger();
 async function bootstrap(): Promise<void> {
   // Dùng JsonLogger ngay từ đầu để cả log khởi động cũng chỉ có trường cho phép.
   const app = await NestFactory.create(AppModule, { logger, abortOnError: false });
+  configureApp(app);
   await app.listen(process.env.PORT ?? 3000);
 }
 
