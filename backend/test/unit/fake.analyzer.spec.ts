@@ -1,3 +1,4 @@
+import { AnthropicAnalyzer } from '../../src/analysis/anthropic.analyzer';
 import { AnalyzerNotAvailableError, createAnalyzer } from '../../src/analysis/analyzer.factory';
 import { FakeAnalyzer } from '../../src/analysis/fake.analyzer';
 import { loadConfig } from '../../src/config/config.schema';
@@ -67,6 +68,21 @@ describe('createAnalyzer', () => {
     const analyzer = createAnalyzer(loadConfig({ AI_PROVIDER: 'fake', FAKE_MODE: 'refused' }));
     expect(analyzer).toBeInstanceOf(FakeAnalyzer);
     expect((analyzer as FakeAnalyzer).mode).toBe('refused');
+  });
+
+  it('builds the Anthropic adapter with the configured model (no network call)', () => {
+    const analyzer = createAnalyzer(
+      loadConfig({
+        AI_PROVIDER: 'anthropic',
+        ANTHROPIC_API_KEY: 'test-key-not-real',
+        AI_PRICE_INPUT_PER_MTOK: '0.1',
+        AI_PRICE_CACHED_INPUT_PER_MTOK: '0.01',
+        AI_PRICE_OUTPUT_PER_MTOK: '0.5',
+      }),
+    );
+    expect(analyzer).toBeInstanceOf(AnthropicAnalyzer);
+    expect(analyzer.providerId).toBe('anthropic');
+    expect(analyzer.modelId).toBe('claude-haiku-5-5');
   });
 
   it('fails for a provider without an adapter', () => {
