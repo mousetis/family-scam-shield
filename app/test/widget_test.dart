@@ -7,6 +7,8 @@ import 'package:scam_shield/core/router.dart';
 import 'package:scam_shield/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/pump_app.dart';
+
 Future<void> pumpApp(
   WidgetTester tester,
   Map<String, Object> prefsValues,
@@ -44,16 +46,20 @@ void main() {
   testWidgets('navigates onboarding → check → result → check', (
     WidgetTester tester,
   ) async {
-    await pumpApp(tester, <String, Object>{});
+    await pumpScamShield(tester, privacySeen: false);
     await tester.tap(find.text('Tôi hiểu'));
     await tester.pumpAndSettle();
     expect(find.text('Kiểm tra tin nhắn lạ'), findsOneWidget);
 
-    await tester.tap(find.text('Kiểm tra'));
+    await tester.enterText(find.byType(TextField), 'Tin nhắn lạ');
+    await tester.tap(find.widgetWithText(FilledButton, 'Kiểm tra'));
     await tester.pumpAndSettle();
-    expect(find.text('Kiểm tra tin khác'), findsOneWidget);
+    final Finder another = find.text('Kiểm tra tin khác');
+    expect(another, findsOneWidget);
 
-    await tester.tap(find.text('Kiểm tra tin khác'));
+    await tester.ensureVisible(another);
+    await tester.pump();
+    await tester.tap(another);
     await tester.pumpAndSettle();
     expect(find.text('Kiểm tra tin nhắn lạ'), findsOneWidget);
   });
