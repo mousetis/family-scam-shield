@@ -112,13 +112,10 @@ export class CheckService {
       status: 'ok',
       level,
       mode: 'full',
-      // Mức do luật nâng lên thì lý do của luật đứng trước để giải thích mức đó.
-      reasons: raisedByRules
-        ? unique([...ruleReasons, ...verdict.reasons])
-        : unique([...verdict.reasons, ...(strongRules ? ruleReasons : [])]),
-      actions: raisedByRules
-        ? unique([...ruleActions, ...verdict.actions])
-        : unique([...verdict.actions, ...(strongRules ? ruleActions : [])]),
+      // Luật nâng mức thì lý do của luật đứng trước để giải thích mức đó; không thì chỉ dùng lời
+      // AI (tránh lặp ý khi AI và luật cùng thấy một dấu hiệu).
+      reasons: raisedByRules ? unique([...ruleReasons, ...verdict.reasons]) : verdict.reasons,
+      actions: raisedByRules ? unique([...ruleActions, ...verdict.actions]) : verdict.actions,
     };
   }
 

@@ -157,6 +157,12 @@ describe('CheckService – AI succeeds', () => {
     expect(result.caution).toBeUndefined();
   });
 
+  it('does not repeat rule reasons when the AI already gives the same level', async () => {
+    const { check } = setup(verdict('danger'));
+    const result = await check(RULE_DANGER);
+    expect(result.reasons).toEqual(['Lý do của AI cho mức danger.']);
+  });
+
   it('always adds the caution to no_sign', async () => {
     const { check } = setup(verdict('no_sign'));
     const result = await check(RULE_NONE);
